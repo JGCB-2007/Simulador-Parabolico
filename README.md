@@ -1,53 +1,56 @@
-# ☠ THEBLACK SIMULATOR – Estructura modular
+# ☠ THEBLACK SIMULATOR — Versión Web
 
-## Instalación
-
-```bash
-pip install matplotlib
-```
-
-## Ejecución
+## Cómo correr
 
 ```bash
-cd theblack_simulator
-python main.py
+cd theblack_web
+python server.py
 ```
+
+Se abre automáticamente en `http://localhost:8000`
+
+---
 
 ## Estructura del proyecto
 
 ```
-theblack_simulator/
+theblack_web/
 │
-├── main.py              # Punto de entrada — solo lanza la app
-├── fisica.py            # Motor de física (ecuaciones puras)
-├── tema.py              # Colores, fuentes y constantes visuales
+├── index.html          ← Estructura HTML de la página
+├── server.py           ← Servidor Python (librería estándar)
 │
-└── ui/
-    ├── __init__.py
-    ├── app.py           # Ventana principal — conecta todo
-    ├── panel_izquierdo.py  # Parámetros + botones
-    ├── panel_central.py    # Gráfica Matplotlib + barra de choque
-    └── panel_derecho.py    # Ecuaciones + info en tiempo real
+├── css/
+│   └── tema.css        ← Todos los estilos, colores y fuentes
+│
+└── js/
+    ├── fisica.js       ← Ecuaciones físicas puras (sin DOM)
+    ├── simulador.js    ← Loop de animación + dibujo en Canvas
+    └── ui.js           ← Lee inputs, actualiza labels, maneja botones
 ```
 
-## Responsabilidad de cada módulo
+## Responsabilidad de cada archivo
 
-| Módulo | Qué hace |
-|--------|----------|
-| `main.py` | Solo instancia `App` y llama `mainloop()` |
-| `fisica.py` | Toda la matemática: posición, velocidad, distancia, choque. Sin ningún import de Tkinter |
-| `tema.py` | Todos los colores y fuentes en un solo lugar |
-| `ui/app.py` | Loop de simulación con `after()`, conecta paneles con física |
-| `ui/panel_izquierdo.py` | Entradas de parámetros y botones. Expone `get_params()` |
-| `ui/panel_central.py` | Gráfica, barra de choque, labels. Expone `dibujar()`, `mostrar_choque()` |
-| `ui/panel_derecho.py` | Ecuaciones estáticas + info dinámica. Expone `actualizar()` |
+| Archivo | Tecnología | Qué hace |
+|---------|-----------|----------|
+| `index.html` | HTML | Estructura y layout de los 3 paneles |
+| `css/tema.css` | CSS | Colores, fuentes, grid, animaciones |
+| `js/fisica.js` | JavaScript | Ecuaciones: posición, velocidad, distancia, choque |
+| `js/simulador.js` | JavaScript | `requestAnimationFrame` loop + dibuja en Canvas |
+| `js/ui.js` | JavaScript | Conecta HTML con Simulador, actualiza el DOM |
+| `server.py` | Python | Sirve los archivos estáticos en `localhost:8000` |
+
+## Tecnologías usadas
+
+- **HTML** — estructura
+- **CSS** — estilos y tema oscuro
+- **JavaScript** — física, animación y lógica
+- **Python** — servidor HTTP (sin librerías externas)
 
 ## Ejemplo con choque garantizado
 
 ```
-v₁ = 25 m/s    θ₁ = 60°    X₁ = 0    Y₁ = 0
-v₂ = 21.65 m/s θ₂ = 90°    X₂ = 35   Y₂ = 0
-Tolerancia = 50 mm
+v₁ = 25 m/s    θ₁ = 60°    X₂ = 35 m
+v₂ = 21.65 m/s θ₂ = 90°    Tolerancia = 50 mm
 ```
 
-Fórmula del choque perfecto: **v₂ = v₁ · sen(θ₁)**
+**Fórmula del choque perfecto:** `v₂ = v₁ · sen(θ₁)`

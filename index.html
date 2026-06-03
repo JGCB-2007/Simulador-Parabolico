@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>THEBLACK SIMULATOR – Movimiento Parabólico</title>
+  <link rel="stylesheet" href="css/tema.css" />
+</head>
+<body>
+
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <header class="header">
+    <span class="header-skull">☠ THEBLACK SIMULATOR</span>
+    <span class="header-title">MOVIMIENTO PARABÓLICO – COLISIÓN</span>
+    <span class="header-sub">Choque si d(t) &lt; tolerancia</span>
+  </header>
+
+  <!-- ══════════════════ MAIN LAYOUT ══════════════════ -->
+  <main class="layout">
+
+    <!-- ── PANEL IZQUIERDO ── -->
+    <aside class="panel panel-izq">
+      <p class="sec-title">PARÁMETROS</p>
+
+      <!-- Objeto 1 -->
+      <div class="card card-blue">
+        <p class="card-title blue">PROYECTIL (OBJETO 1)</p>
+        <div class="param-row"><label>Posición X₁ (m)</label>    <input id="x10" type="number" value="0"     step="1"/></div>
+        <div class="param-row"><label>Posición Y₁ (m)</label>    <input id="y10" type="number" value="0"     step="1"/></div>
+        <div class="param-row"><label>Velocidad v₁ (m/s)</label> <input id="v1"  type="number" value="25"    step="0.5"/></div>
+        <div class="param-row"><label>Ángulo θ₁ (°)</label>      <input id="a1"  type="number" value="60"    step="1"/></div>
+      </div>
+
+      <!-- Objeto 2 -->
+      <div class="card card-red">
+        <p class="card-title red">OBJETIVO (OBJETO 2)</p>
+        <div class="param-row"><label>Posición X₂ (m)</label>    <input id="x20" type="number" value="35"    step="1"/></div>
+        <div class="param-row"><label>Posición Y₂ (m)</label>    <input id="y20" type="number" value="0"     step="1"/></div>
+        <div class="param-row"><label>Velocidad v₂ (m/s)</label> <input id="v2"  type="number" value="21.65" step="0.5"/></div>
+        <div class="param-row"><label>Ángulo θ₂ (°)</label>      <input id="a2"  type="number" value="90"    step="1"/></div>
+      </div>
+
+      <!-- Configuración -->
+      <div class="card card-yellow">
+        <p class="card-title yellow">CONFIGURACIÓN</p>
+        <div class="param-row"><label>Gravedad g (m/s²)</label>      <input id="g"   type="number" value="9.81" step="0.1"/></div>
+        <div class="param-row"><label>Δt (s)</label>                 <input id="dt"  type="number" value="0.02" step="0.01"/></div>
+        <div class="param-row"><label>Tolerancia choque (mm)</label> <input id="tol" type="number" value="50"   step="1"/></div>
+      </div>
+
+      <!-- Botones -->
+      <div class="botones">
+        <button id="btn-iniciar" class="btn btn-green"  onclick="UI.iniciar()">▶  INICIAR</button>
+        <button id="btn-pausar"  class="btn btn-yellow" onclick="UI.pausar()">⏸  PAUSAR</button>
+        <button id="btn-detener" class="btn btn-red"    onclick="UI.detener()">■  DETENER / REINICIAR</button>
+      </div>
+    </aside>
+
+    <!-- ── PANEL CENTRAL ── -->
+    <section class="panel panel-centro">
+
+      <!-- Barra de estado de choque -->
+      <div id="barra-choque" class="barra-choque barra-off">
+        <span id="msg-choque">Simulación lista — presiona INICIAR</span>
+      </div>
+
+      <!-- Info posiciones -->
+      <div class="info-row">
+        <div class="info-obj">
+          <span class="dot blue">●</span>
+          <strong class="blue">Proyectil (Objeto 1)</strong>
+          <span id="pos1">x: 0.00 m &nbsp; y: 0.00 m</span>
+          <span id="vel1" class="gray">vx: 0.00 &nbsp; vy: 0.00 m/s</span>
+        </div>
+        <div class="info-obj right">
+          <span class="dot red">●</span>
+          <strong class="red">Objetivo (Objeto 2)</strong>
+          <span id="pos2">x: 0.00 m &nbsp; y: 0.00 m</span>
+          <span id="vel2" class="gray">vx: 0.00 &nbsp; vy: 0.00 m/s</span>
+        </div>
+      </div>
+
+      <!-- Canvas de la simulación -->
+      <canvas id="canvas" class="canvas"></canvas>
+
+      <!-- Checkboxes -->
+      <div class="checks">
+        <span class="checks-label">GRÁFICAS:</span>
+        <label class="ck blue"><input type="checkbox" id="ck1" checked/> Trayectoria Obj 1</label>
+        <label class="ck red"> <input type="checkbox" id="ck2" checked/> Trayectoria Obj 2</label>
+        <label class="ck gray"><input type="checkbox" id="ckv"/>         Vectores velocidad</label>
+        <label class="ck gray"><input type="checkbox" id="ckg"
+               onchange="UI.preview()"/>                                 Rejilla</label>
+      </div>
+    </section>
+
+    <!-- ── PANEL DERECHO ── -->
+    <aside class="panel panel-der">
+      <p class="sec-title">ECUACIONES UTILIZADAS</p>
+
+      <div class="ec-card">
+        <p class="ec-sub blue">Movimiento parabólico (Obj 1)</p>
+        <p class="ec">x₁(t) = x₁₀ + v₁·cos(θ₁)·t</p>
+        <p class="ec">y₁(t) = y₁₀ + v₁·sen(θ₁)·t − ½g·t²</p>
+        <p class="ec">vx₁(t) = v₁·cos(θ₁)</p>
+        <p class="ec">vy₁(t) = v₁·sen(θ₁) − g·t</p>
+
+        <p class="ec-sub red">Movimiento parabólico (Obj 2)</p>
+        <p class="ec">x₂(t) = x₂₀ + v₂·cos(θ₂)·t</p>
+        <p class="ec">y₂(t) = y₂₀ + v₂·sen(θ₂)·t − ½g·t²</p>
+        <p class="ec">vx₂(t) = v₂·cos(θ₂)</p>
+        <p class="ec">vy₂(t) = v₂·sen(θ₂) − g·t</p>
+
+        <p class="ec-sub yellow">Distancia y condición de choque</p>
+        <p class="ec">d(t) = √[(x₁−x₂)² + (y₁−y₂)²]</p>
+        <p class="ec">Choque si: d(t) &lt; tolerancia</p>
+      </div>
+
+      <p class="sec-title">INFORMACIÓN</p>
+      <div class="info-card">
+        <div class="info-item"><span>Tiempo actual</span>      <span id="li-t">0.000 s</span></div>
+        <div class="info-item"><span>Distancia objetos</span>  <span id="li-d">— mm</span></div>
+        <div class="info-item"><span>Estado</span>             <span id="li-est" class="gray">Detenido</span></div>
+        <div class="info-item"><span>Paso de tiempo</span>     <span id="li-dt">0.02 s</span></div>
+      </div>
+
+      <p class="sec-title">EJEMPLO CON CHOQUE</p>
+      <div class="info-card">
+        <div class="info-item"><span>v₁</span> <span class="green">25 m/s</span></div>
+        <div class="info-item"><span>θ₁</span> <span class="green">60°</span></div>
+        <div class="info-item"><span>v₂</span> <span class="green">21.65 m/s</span></div>
+        <div class="info-item"><span>θ₂</span> <span class="green">90°</span></div>
+        <div class="info-item"><span>X₂</span> <span class="green">35 m</span></div>
+        <div class="info-item"><span>Tol.</span><span class="green">50 mm</span></div>
+      </div>
+      <p class="formula-nota">Fórmula: v₂ = v₁·sen(θ₁)</p>
+    </aside>
+
+  </main>
+
+  <!-- Scripts — orden importa: fisica → simulador → ui -->
+  <script src="js/fisica.js"></script>
+  <script src="js/simulador.js"></script>
+  <script src="js/ui.js"></script>
+
+</body>
+</html>

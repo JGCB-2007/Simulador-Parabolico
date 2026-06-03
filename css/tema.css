@@ -1,0 +1,308 @@
+/* ══════════════════════════════════════════════
+   tema.css  –  THEBLACK SIMULATOR
+   Todos los colores, fuentes y layouts en un
+   solo lugar. Equivale a tema.py en la versión
+   de escritorio.
+══════════════════════════════════════════════ */
+
+/* ── Variables / Paleta ── */
+:root {
+  --bg-dark:    #0d0d0d;
+  --bg-panel:   #1a1a1a;
+  --bg-panel2:  #1e1e1e;
+  --bg-entry:   #2a2a2a;
+  --bg-plot:    #111111;
+
+  --fg-white:   #f0f0f0;
+  --fg-gray:    #999999;
+
+  --blue:       #3399ff;
+  --red:        #ff4444;
+  --green:      #00e676;
+  --yellow:     #ffcc00;
+
+  --obj1:       #4da6ff;
+  --obj2:       #ff5555;
+
+  --border:     #333333;
+
+  --font-mono: "Courier New", Courier, monospace;
+
+  /* choque */
+  --choque-si-bg: #003300;
+  --choque-si-fg: #00ff88;
+  --choque-no-bg: #1a0000;
+  --choque-no-fg: #ff4444;
+  --choque-off-bg:#0a1a0a;
+  --choque-off-fg:#999999;
+}
+
+/* ── Reset básico ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-dark);
+  color: var(--fg-white);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════════ */
+.header {
+  background: #080808;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.header-skull { font-size: 15px; font-weight: bold; }
+.header-title { font-size: 14px; font-weight: bold; flex: 1; text-align: center; }
+.header-sub   { font-size: 11px; color: var(--fg-gray); }
+
+/* ══════════════════════════════════════════════
+   LAYOUT PRINCIPAL (3 columnas)
+══════════════════════════════════════════════ */
+.layout {
+  display: grid;
+  grid-template-columns: 250px 1fr 280px;
+  gap: 6px;
+  padding: 6px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ══════════════════════════════════════════════
+   PANEL BASE
+══════════════════════════════════════════════ */
+.panel {
+  background: var(--bg-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar personalizada ── */
+.panel::-webkit-scrollbar { width: 4px; }
+.panel::-webkit-scrollbar-track { background: var(--bg-dark); }
+.panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Título de sección ── */
+.sec-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--yellow);
+  padding: 6px 4px 2px;
+  letter-spacing: .05em;
+}
+
+/* ══════════════════════════════════════════════
+   CARDS DE PARÁMETROS
+══════════════════════════════════════════════ */
+.card {
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.card-blue  { border-left: 2px solid var(--blue);   }
+.card-red   { border-left: 2px solid var(--red);    }
+.card-yellow{ border-left: 2px solid var(--yellow); }
+
+.card-title {
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  letter-spacing: .04em;
+}
+
+/* ── Fila de parámetro ── */
+.param-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.param-row label {
+  font-size: 11px;
+  color: var(--fg-gray);
+  flex: 1;
+}
+.param-row input {
+  width: 72px;
+  background: var(--bg-entry);
+  color: var(--fg-white);
+  border: none;
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: right;
+  outline: none;
+}
+.param-row input:focus {
+  outline: 1px solid var(--blue);
+}
+
+/* ══════════════════════════════════════════════
+   BOTONES
+══════════════════════════════════════════════ */
+.botones { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 9px 10px;
+  cursor: pointer;
+  letter-spacing: .03em;
+  transition: filter .15s;
+}
+.btn:hover  { filter: brightness(1.2); }
+.btn:active { filter: brightness(0.9); }
+
+.btn-green  { background: #1a5c1a; color: var(--green);  }
+.btn-yellow { background: #3a3a1a; color: var(--yellow); }
+.btn-red    { background: #5c1a1a; color: var(--red);    }
+
+/* ══════════════════════════════════════════════
+   PANEL CENTRAL
+══════════════════════════════════════════════ */
+.panel-centro { min-width: 0; }
+
+/* ── Barra de choque ── */
+.barra-choque {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: background .3s, color .3s;
+  flex-shrink: 0;
+}
+.barra-off { background: var(--choque-off-bg); color: var(--choque-off-fg); }
+.barra-si  { background: var(--choque-si-bg);  color: var(--choque-si-fg);
+             font-size: 14px; animation: pulse .6s ease infinite alternate; }
+.barra-no  { background: var(--choque-no-bg);  color: var(--choque-no-fg); }
+
+@keyframes pulse {
+  from { box-shadow: 0 0 4px var(--choque-si-fg); }
+  to   { box-shadow: 0 0 16px var(--choque-si-fg); }
+}
+
+/* ── Fila de info de objetos ── */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  background: var(--bg-panel2);
+  padding: 6px 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.info-obj {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+.info-obj.right { align-items: flex-end; }
+.info-obj strong { font-size: 11px; }
+
+/* ── Canvas ── */
+.canvas {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-plot);
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+/* ── Checkboxes ── */
+.checks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-panel2);
+  padding: 5px 10px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.checks-label { font-size: 10px; font-weight: bold; color: var(--yellow); }
+.ck {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.ck input { cursor: pointer; accent-color: var(--blue); }
+
+/* ══════════════════════════════════════════════
+   PANEL DERECHO
+══════════════════════════════════════════════ */
+.ec-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.ec-sub {
+  font-size: 10px;
+  font-weight: bold;
+  margin: 8px 0 3px;
+  letter-spacing: .04em;
+}
+.ec {
+  font-size: 11px;
+  color: var(--fg-white);
+  padding: 1px 8px;
+}
+
+.info-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  padding: 2px 0;
+  border-bottom: 1px solid #242424;
+}
+.info-item:last-child { border: none; }
+.info-item span:first-child { color: var(--fg-gray); }
+.info-item span:last-child  { font-weight: bold; }
+
+.formula-nota {
+  font-size: 10px;
+  font-style: italic;
+  color: var(--yellow);
+  padding: 4px;
+}
+
+/* ══════════════════════════════════════════════
+   COLORES UTILITARIOS
+══════════════════════════════════════════════ */
+.blue   { color: var(--obj1);   }
+.red    { color: var(--obj2);   }
+.green  { color: var(--green);  }
+.yellow { color: var(--yellow); }
+.gray   { color: var(--fg-gray);}
+.dot    { font-size: 14px; }
