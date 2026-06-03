@@ -1,4 +1,4 @@
-# ☠ THEBLACK SIMULATOR — Movimiento Parabólico · Colisión
+# Movimiento Parabólico · Colisión
 
 Simulador de movimiento parabólico con detección de colisión entre dos objetos.  
 Disponible en **dos versiones**: aplicación de escritorio y web.
