@@ -7,7 +7,7 @@ Disponible en **dos versiones**: aplicación de escritorio y web.
 
 ## 🌐 Ver la Web en vivo
 
-👉 **[https://movimientoparabolico.netlify.app](https://movimientoparabolico.netlify.app)**
+👉 **[https://movimientoparabolico](https://simuladorparabolico.netlify.app/)**
 
 > Ábrelo en cualquier navegador, sin instalar nada.
 
